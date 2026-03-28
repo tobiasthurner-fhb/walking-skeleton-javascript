@@ -19,11 +19,13 @@
     "react-router": "7.13.2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@react-router/dev": "7.13.2",
     "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^22",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "eslint": "^10.1.0",
     "husky": "^9.1.7",
     "prettier": "3.8.1",
     "tailwindcss": "^4.2.2",
@@ -35,7 +37,11 @@
     "node": "24.14.1"
   },
   "lint-staged": {
-    "**/*.{js,ts,jsx,tsx,css,json,md}": [
+    "**/*.{js,ts,jsx,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "**/*.{css,json,md}": [
       "prettier --write"
     ]
   }
